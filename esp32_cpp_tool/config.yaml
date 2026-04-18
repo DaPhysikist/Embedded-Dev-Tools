@@ -1,0 +1,38 @@
+# config.yaml — Project-specific settings
+project:
+  name: ""          # Used in SSID and secret names: {name}_{serial}
+  firmware_bin: ".bin"  # Name of the compiled firmware binary in build/
+
+device:
+  chip: ""           # Target chip: esp32, esp32s2, esp32s3, esp32c3, etc.
+  baud:              # Flash baud rate (eg. 115200, 921600, 460800, etc.)
+  usb_chips: ["CH343", "CH342", "CH340", "CP210", "FTDI", "CP2102", "CP2104"]
+
+nvs:
+  namespace: "WiFi"
+  partition_offset: "" # (eg. "0x9000") Offset of the NVS partition in flash (from partitions.csv)
+  partition_size: "" # Size of the NVS partition (eg. "0x14000" for 80KB, "0x20000" for 128KB, etc.)
+  ssid_key: "ssid"
+  password_key: "password"
+  password_length:        # Random WiFi password length (eg. 16)
+
+flash:
+  bootloader_offset: ""
+  partition_table_offset: ""
+  firmware_offset: ""
+  flash_size: ""        # CONFIG_ESPTOOLPY_FLASHSIZE  (eg. "4MB", "8MB", "16MB", etc.)
+
+partitions_csv: "partitions.csv"
+
+sdkconfig_extras: []        # Additional CONFIG_ lines to append to sdkconfig.defaults
+  # - "CONFIG_MY_OPTION=y"
+
+idf:
+  version_path: ""  # Path to ESP-IDF (ex. ~/esp/v5.4/esp-idf)
+  esp_rom_elfs_date: ""        # Only used on Windows
+
+aws:
+  enabled: false
+  region: ""
+  dynamodb_table: ""
+  secrets_prefix: ""  # Full secret name: {project.name}{secrets_prefix}_{serial}
